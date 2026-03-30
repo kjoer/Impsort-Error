@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>ImsportBug</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+
+    <properties>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- impsort properties -->
+        <impsort.lineEnding>CRLF</impsort.lineEnding>
+        <impsort.removeUnused>true</impsort.removeUnused>
+        <impsort.groups>java,javax,*</impsort.groups>
+    </properties>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>net.revelc.code</groupId>
+                <artifactId>impsort-maven-plugin</artifactId>
+                <version>1.13.0</version>
+
+                <executions>
+                    <execution>
+                        <id>sort-imports</id>
+                        <phase>process-sources</phase>
+                        <goals>
+                            <goal>sort</goal>
+                        </goals>
+                    </execution>
+                </executions>
+
+                <configuration>
+                    <lineEnding>${impsort.lineEnding}</lineEnding>
+                    <removeUnused>${impsort.removeUnused}</removeUnused>
+                    <groups>${impsort.groups}</groups>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
